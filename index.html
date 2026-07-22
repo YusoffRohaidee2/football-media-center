@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Media Center | Sports Hub Official</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Video.js CSS -->
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #020617 0%, #0b192c 50%, #0f172a 100%);
+            --card-bg: rgba(15, 23, 42, 0.85);
+            --card-border: rgba(56, 189, 248, 0.2);
+            --accent-blue: #2563eb;
+            --neon-glow: #38bdf8;
+            --text-main: #ffffff;
+            --text-sub: #94a3b8;
+            --badge-green: #10b981;
+            --badge-red: #ef4444;
+            --badge-gold: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 40px;
+            font-size: 14px;
+        }
+
+        /* HEADER */
+        header {
+            background: rgba(2, 6, 23, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 4%;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .brand-logo .ball-icon {
+            font-size: 1.4rem;
+            filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.8));
+        }
+
+        .brand-title {
+            font-weight: 900;
+            font-size: 1.15rem;
+            letter-spacing: -0.3px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .brand-title span {
+            color: var(--neon-glow);
+        }
+
+        .owner-tag {
+            background: linear-gradient(90deg, #1d4ed8, #0284c7);
+            color: #ffffff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.72rem;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.3);
+            white-space: nowrap;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1280px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+        /* TAB NAVIGATION BAR */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(56, 189, 248, 0.15);
+            padding-bottom: 10px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            color: var(--text-sub);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            text-transform: uppercase;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            border-color: var(--neon-glow);
+            background: rgba(30, 58, 138, 0.3);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+            color: #ffffff;
+            border-color: var(--neon-glow);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* TOP SECTION: PLAYER & CHANNELS SIDEBAR */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 18px;
+            margin-bottom: 25px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* SEARCH & CHANNEL SIDEBAR */
+        .sidebar-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 14px;
+            backdrop-filter: blur(8px);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 12px 10px 36px;
+            background: rgba(2, 6, 23, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 8px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--neon-glow);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--neon-glow);
+            font-size: 0.85rem;
+        }
+
+        .sidebar-title {
+            font-size: 0.85rem;
+            font-weight: 900;
+            color: var(--neon-glow);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .channel-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 420px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .channel-list::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .channel-list::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.3);
+            border-radius: 4px;
+        }
+
+        .mini-channel-item {
+            background: rgba(2, 6, 23, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mini-channel-item:hover, .mini-channel-item.active {
+            border-color: var(--neon-glow);
+            background: rgba(30, 58, 138, 0.4);
+        }
+
+        .mini-ch-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow: hidden;
+        }
+
+        .mini-ch-logo {
+            width: 26px;
+            height: 26px;
+            object-fit: contain;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px;
+            flex-shrink: 0;
+        }
+
+        .mini-ch-name {
+            font-weight: 800;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* STREAM PLAYER SECTION */
+        .player-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 14px;
+            backdrop-filter: blur(8px);
+        }
+
+        .video-js {
+            width: 100% !important;
+            height: auto !important;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .now-playing-info {
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .channel-current-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .channel-sports-desc {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            background: rgba(2, 6, 23, 0.5);
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-left: 3px solid var(--neon-glow);
+        }
+
+        /* SECTION HEADINGS */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border-left: 4px solid var(--neon-glow);
+            padding-left: 10px;
+        }
+
+        /* BUTTONS */
+        .btn-glow {
+            background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+            color: #ffffff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.5);
+            background: linear-gradient(135deg, #0369a1 0%, #1d4ed8 100%);
+        }
+
+        /* CARDS & TABLES */
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(8px);
+        }
+
+        .badge {
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.68rem;
+            font-weight: 900;
+            flex-shrink: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-live { background: rgba(16, 185, 129, 0.2); color: var(--badge-green); border: 1px solid var(--badge-green); }
+        .badge-off { background: rgba(239, 68, 68, 0.2); color: var(--badge-red); border: 1px solid var(--badge-red); }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.85rem;
+        }
+
+        .data-table th, .data-table td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .data-table th {
+            background: rgba(2, 6, 23, 0.6);
+            color: var(--neon-glow);
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .data-table tr:hover {
+            background: rgba(30, 58, 138, 0.2);
+        }
+
+        .no-channel-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .no-channel-item {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 8px;
+            padding: 10px;
+            font-weight: 800;
+            font-size: 0.82rem;
+            color: #fca5a5;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px 16px;
+            background: rgba(2, 6, 23, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-sub);
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand-logo">
+                <span class="ball-icon">⚽</span>
+                <div class="brand-title">Football <span>Media Center</span></div>
+            </a>
+            <div class="owner-tag">By Sports Hub Official</div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- TAB NAVIGATION BAR -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('livestream', event)">
+                <i class="fa-solid fa-play"></i> Live Stream (main)
+            </button>
+            <button class="tab-btn" onclick="switchTab('schedules', event)">
+                <i class="fa-solid fa-calendar-days"></i> Schedules
+            </button>
+            <button class="tab-btn" onclick="switchTab('results', event)">
+                <i class="fa-solid fa-square-poll-vertical"></i> Results
+            </button>
+            <button class="tab-btn" onclick="switchTab('standings', event)">
+                <i class="fa-solid fa-ranking-star"></i> Standings
+            </button>
+            <button class="tab-btn" onclick="switchTab('broadcasters', event)">
+                <i class="fa-solid fa-tv"></i> Broadcasting Rights / Broadcaster
+            </button>
+        </div>
+
+        <!-- 1. LIVE STREAM TAB (MAIN) -->
+        <div id="tab-livestream" class="tab-content active">
+            <div class="main-grid">
+                
+                <!-- LEFT SIDEBAR: SEARCH & CHANNELS -->
+                <div class="sidebar-panel">
+                    <div class="sidebar-title">
+                        <span><i class="fa-solid fa-satellite-dish"></i> Search Channels</span>
+                        <span id="channelCount" style="font-size: 0.72rem; color: var(--text-sub);">11 Channels</span>
+                    </div>
+                    
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput" onkeyup="filterChannels()" placeholder="Search League / Channel...">
+                    </div>
+
+                    <div class="channel-list" id="channelList">
+                        <!-- Dynamic List via JS -->
+                    </div>
+                </div>
+
+                <!-- RIGHT PANEL: VIDEO.JS PLAYER -->
+                <div class="player-panel" id="player">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fa-solid fa-circle-play" style="color: #ef4444;"></i> Stream Player</h2>
+                        <span class="badge badge-live"><i class="fa-solid fa-signal"></i> Video.JS Engine</span>
+                    </div>
+                    
+                    <div class="video-wrapper">
+                        <video
+                            id="videoJSPlayer"
+                            class="video-js vjs-default-skin vjs-big-play-centered vjs-16-9"
+                            controls
+                            preload="auto"
+                            poster="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=800">
+                        </video>
+                    </div>
+                    
+                    <div class="now-playing-info">
+                        <div class="channel-current-title" id="currentChannelTitle">
+                            <i class="fa-solid fa-tv" style="color: var(--neon-glow);"></i>
+                            <span>Select a channel from the sidebar to stream</span>
+                        </div>
+                        <div class="channel-sports-desc" id="currentSportsInfo">
+                            <strong>Football Coverage:</strong> Select a channel to view broadcast rights.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 2. SCHEDULES TAB -->
+        <div id="tab-schedules" class="tab-content">
+            <div class="info-card">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fa-solid fa-calendar-days" style="color: var(--neon-glow);"></i> Upcoming Football Schedules</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Match</th>
+                            <th>League / Tournament</th>
+                            <th>Channel</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>20:00 GMT</td>
+                            <td>Real Madrid vs Barcelona</td>
+                            <td>LaLiga</td>
+                            <td>beIN Sports France 1 / IRIB TV3</td>
+                        </tr>
+                        <tr>
+                            <td>22:30 GMT</td>
+                            <td>Galatasaray vs Fenerbahçe</td>
+                            <td>Süper Lig</td>
+                            <td>beIN Sports France 1 / XTRA</td>
+                        </tr>
+                        <tr>
+                            <td>18:15 GMT</td>
+                            <td>Bayern Munich vs Dortmund</td>
+                            <td>German Super Cup</td>
+                            <td>beIN Sports France 1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 3. RESULTS TAB -->
+        <div id="tab-results" class="tab-content">
+            <div class="info-card">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fa-solid fa-square-poll-vertical" style="color: var(--neon-glow);"></i> Match Results</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Home Team</th>
+                            <th>Score</th>
+                            <th>Away Team</th>
+                            <th>League</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Yesterday</td>
+                            <td>Real Madrid</td>
+                            <td>3 - 1</td>
+                            <td>Barcelona</td>
+                            <td>LaLiga</td>
+                        </tr>
+                        <tr>
+                            <td>Yesterday</td>
+                            <td>Galatasaray</td>
+                            <td>2 - 0</td>
+                            <td>Beşiktaş</td>
+                            <td>Süper Lig</td>
+                        </tr>
+                        <tr>
+                            <td>2 days ago</td>
+                            <td>PSG</td>
+                            <td>2 - 1</td>
+                            <td>Marseille</td>
+                            <td>Ligue 1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 4. STANDINGS TAB -->
+        <div id="tab-standings" class="tab-content">
+            <div class="info-card">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fa-solid fa-ranking-star" style="color: var(--neon-glow);"></i> League Standings</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Pos</th>
+                            <th>Team</th>
+                            <th>P</th>
+                            <th>W</th>
+                            <th>D</th>
+                            <th>L</th>
+                            <th>Pts</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Real Madrid</td>
+                            <td>28</td>
+                            <td>22</td>
+                            <td>4</td>
+                            <td>2</td>
+                            <td>70</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Barcelona</td>
+                            <td>28</td>
+                            <td>19</td>
+                            <td>5</td>
+                            <td>4</td>
+                            <td>62</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Girona</td>
+                            <td>28</td>
+                            <td>18</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>59</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 5. BROADCASTING RIGHTS / BROADCASTER TAB -->
+        <div id="tab-broadcasters" class="tab-content">
+            
+            <!-- 1. Saluran Penyiar Disediakan -->
+            <div class="info-card">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fa-solid fa-satellite-dish" style="color: var(--neon-glow);"></i> Hak Penyiaran Mengikut Saluran Anda</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Sukan / Kejohanan / Show</th>
+                            <th>Saluran Penyiar (Daripada Senarai Anda)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>UEFA Champions League</strong></td>
+                            <td>TRT 1 / TRT Spor, beIN Sports France 1, IRIB TV3</td>
+                        </tr>
+                        <tr>
+                            <td><strong>UEFA Europa League & Conference League</strong></td>
+                            <td>TRT 1 / TRT Spor, beIN Sports France 1</td>
+                        </tr>
+                        <tr>
+                            <td><strong>LaLiga & LaLiga 2</strong></td>
+                            <td>beIN Sports France 1 / XTRA, IRIB TV3</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bundesliga & Bundesliga 2</strong></td>
+                            <td>beIN Sports France 1 / XTRA, IRIB TV3</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Süper Lig (Liga Turki)</strong></td>
+                            <td>beIN Sports France 1 / XTRA, TRT Spor (Highlight)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>German Super Cup</strong></td>
+                            <td>beIN Sports France 1</td>
+                        </tr>
+                        <tr>
+                            <td><strong>UEFA Super Cup & Youth League</strong></td>
+                            <td>TRT Spor, beIN Sports France 1</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Africa Cup of Nations (AFCON)</strong></td>
+                            <td>beIN Sports France 1 / XTRA</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CAF Champions League & Confederation Cup</strong></td>
+                            <td>beIN Sports France 1 / XTRA</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AFCON Women & Women's UCL</strong></td>
+                            <td>beIN Sports France 1</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Club Friendly Matches</strong></td>
+                            <td>Real Madrid TV (perlawanan Real Madrid), beIN Sports France 1 / XTRA</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MUTV, LFCTV, PSG TV (Show / Block)</strong></td>
+                            <td>beIN Sports France 1 / XTRA (beIN kerap beli blok rancangan khas kelab ini)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>beIN Stories & Stars of the Cup</strong></td>
+                            <td>beIN Sports France 1 / XTRA / XTRA en ESP</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sukan Domestik / Arab</strong></td>
+                            <td>KSA Riyadia / Bahrain Sports / Oman Sports (Menyiarkan Saudi Pro League, King Cup, dll.)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 2. Kejohanan yang LANGSUNG TIADA CHANNEL -->
+            <div class="info-card">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fa-solid fa-circle-xmark" style="color: var(--badge-red);"></i> Kejohanan Tanpa Saluran Penyiaran (Tiada Dalam Senarai)</h2>
+                </div>
+                <p style="color: var(--text-sub); margin-bottom: 10px;">
+                    Kejohanan berikut <strong>tiada langsung</strong> dalam hak siaran mana-mana saluran yang anda ada (perlu saluran lain seperti Sky Sports, TNT Sports, SPOTV, atau saluran hak siaran tempatan):
+                </p>
+                
+                <div class="no-channel-list">
+                    <div class="no-channel-item"><i class="fa-solid fa-ban"></i> EPL (English Premier League)</div>
+                    <div class="no-channel-item"><i class="fa-solid fa-ban"></i> FA Cup</div>
+                    <div class="no-channel-item"><i class="fa-solid fa-ban"></i> Carabao Cup</div>
+                    <div class="no-channel-item"><i class="fa-solid fa-ban"></i> Community Shield</div>
+                    <div class="no-channel-item"><i class="fa-solid fa-ban"></i> Copa del Rey</div>
+                    <div class="no-channel-item"><i class="fa-solid fa-ban"></i> Supercopa de España (Super Copa)</div>
+                    <div class="no-channel-item"><i class="fa-solid fa-ban"></i> UEFA Nations League</div>
+                    <div class="no-channel-item"><i class="fa-solid fa-ban"></i> Women's Super League (WSL)</div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        &copy; 2026 Football Media Center — Managed by <strong>Sports Hub Official</strong>. All rights reserved.
+    </footer>
+
+    <!-- Video.js JS Library -->
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Switch Tab Functionality
+        function switchTab(tabName, event) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById('tab-' + tabName).classList.add('active');
+            if(event) {
+                event.currentTarget.classList.add('active');
+            }
+        }
+
+        // Channel Data Array
+        const channels = [
+            {
+                id: 'bein1',
+                name: 'beIN Sports France 1',
+                logo: 'https://i.imgur.com/tXqMkzA.png',
+                url: 'https://1nyaler.streamhostingcdn.top/stream/23/index.m3u8',
+                tags: 'ucl laliga bundesliga super lig afcon caf mutv lfctv psg tv german super cup',
+                sportsInfo: 'UCL, Europa, LaLiga, Bundesliga, Süper Lig, AFCON, German Super Cup, MUTV/LFCTV/PSG TV Blocks'
+            },
+            {
+                id: 'beinsportsxtra',
+                name: 'beIN SPORTS XTRA (1080p)',
+                logo: 'https://i.ibb.co/HT49GPmB/XTRA-2.png',
+                url: 'https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8',
+                tags: 'super lig laliga2 bundesliga2 afcon caf club friendly mutv lfctv psg tv bein stories',
+                sportsInfo: 'Süper Lig, LaLiga 2, Bundesliga 2, AFCON, CAF Champions League, Club Friendlies, beIN Stories'
+            },
+            {
+                id: 'beinsportsxtraes',
+                name: 'beIN Sports XTRA en Español (1080p)',
+                logo: 'https://i.imgur.com/V562tpO.png',
+                url: 'https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8',
+                tags: 'laliga super lig afcon stars of the cup espanol',
+                sportsInfo: 'LaLiga, Süper Lig, AFCON, Stars of the Cup (Ulasan Sepanyol)'
+            },
+            {
+                id: 'trtspor',
+                name: 'TRT Spor HD',
+                logo: 'https://i.imgur.com/6tv0zxh.png',
+                url: 'https://andro.226503.xyz/checklist/androstreamlivetrts.m3u8',
+                tags: 'ucl europa conference uefa super cup youth league super lig highlights',
+                sportsInfo: 'UEFA Super Cup, UEFA Youth League, Highlights Süper Lig, UCL/UEL Coverage'
+            },
+            {
+                id: 'irib3',
+                name: 'IRIB TV 3',
+                logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/IRIB_TV3_LOGO.svg/960px-IRIB_TV3_LOGO.svg.png',
+                url: 'https://edge22.776740.ir.cdn.ir/hls2/tv3.m3u8',
+                tags: 'ucl champions league laliga bundesliga',
+                sportsInfo: 'UEFA Champions League, LaLiga, Bundesliga'
+            },
+            {
+                id: 'rmtv_es',
+                name: 'Real Madrid TV (ESP)',
+                logo: 'https://i.imgur.com/5pMo7dL.png',
+                url: 'https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8',
+                tags: 'real madrid club friendly matches academy matches youth league',
+                sportsInfo: 'Perlawanan Persahabatan Real Madrid, UEFA Youth League, Real Madrid Special Content'
+            },
+            {
+                id: 'rmtv_en',
+                name: 'Real Madrid TV (ENG)',
+                logo: 'https://i.imgur.com/5pMo7dL.png',
+                url: 'https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/bitrate_3.m3u8',
+                tags: 'real madrid club friendly matches academy matches youth league',
+                sportsInfo: 'Real Madrid Friendlies, UEFA Youth League, Club Content (Ulasan Inggeris)'
+            },
+            {
+                id: 'trt1_1',
+                name: 'TRT 1 HD (Server 1)',
+                logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png',
+                url: 'https://andro.evrenesoglu57.click/checklist/androstreamlivetrt1.m3u8',
+                tags: 'ucl champions league europa league conference league',
+                sportsInfo: 'UEFA Champions League, UEFA Europa League, UEFA Conference League'
+            },
+            {
+                id: 'trt1_2',
+                name: 'TRT 1 HD (Server 2)',
+                logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png',
+                url: 'https://andro.226503.xyz/checklist/androstreamlivetrt1.m3u8',
+                tags: 'ucl champions league europa league conference league',
+                sportsInfo: 'UEFA Champions League, UEFA Europa League, UEFA Conference League'
+            },
+            {
+                id: 'bahrain1',
+                name: 'Bahrain Sports 1',
+                logo: 'https://i.imgur.com/fBpLsbC.png',
+                url: 'https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8',
+                tags: 'saudi pro league king cup arab sports',
+                sportsInfo: 'Saudi Pro League, King Cup & Sukan Domestik / Arab'
+            },
+            {
+                id: 'bahrain2',
+                name: 'Bahrain Sports 2',
+                logo: 'https://i.imgur.com/ZkuZmIo.png',
+                url: 'https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8',
+                tags: 'saudi pro league king cup arab sports',
+                sportsInfo: 'Saudi Pro League, King Cup & Sukan Domestik / Arab'
+            }
+        ];
+
+        // Inisialisasi Player Video.js
+        const player = videojs('videoJSPlayer');
+        const channelTitle = document.getElementById('currentChannelTitle');
+        const channelSportsInfo = document.getElementById('currentSportsInfo');
+        const channelListEl = document.getElementById('channelList');
+
+        // Paparkan senarai saluran
+        function renderChannels(items) {
+            channelListEl.innerHTML = '';
+            if (items.length === 0) {
+                channelListEl.innerHTML = '<div style="font-size:0.78rem; color:var(--text-sub); text-align:center; padding:15px;">No channel found</div>';
+                return;
+            }
+
+            items.forEach(ch => {
+                const div = document.createElement('div');
+                div.className = 'mini-channel-item';
+                div.onclick = () => playStream(ch.url, ch.name, ch.sportsInfo, div);
+                div.innerHTML = `
+                    <div class="mini-ch-info">
+                        <img src="${ch.logo}" class="mini-ch-logo" alt="${ch.name}">
+                        <span class="mini-ch-name">${ch.name}</span>
+                    </div>
+                    <button class="btn-glow"><i class="fa-solid fa-play"></i> Watch</button>
+                `;
+                channelListEl.appendChild(div);
+            });
+        }
+
+        // Tapisan carian
+        function filterChannels() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const filteredCh = channels.filter(c => 
+                c.name.toLowerCase().includes(query) || c.tags.toLowerCase().includes(query)
+            );
+            renderChannels(filteredCh);
+            document.getElementById('channelCount').textContent = `${filteredCh.length} Channels`;
+        }
+
+        // Mainkan Stream Menggunakan API Video.js
+        function playStream(url, name, sportsInfo, element) {
+            document.querySelectorAll('.mini-channel-item').forEach(el => el.classList.remove('active'));
+            if(element) element.classList.add('active');
+
+            channelTitle.innerHTML = `<i class="fa-solid fa-tv" style="color:var(--neon-glow);"></i> <span>Now Playing: <strong>${name}</strong></span>`;
+            channelSportsInfo.innerHTML = `<strong>Hak Penyiaran Bola Sepak:</strong> ${sportsInfo}`;
+
+            player.src({
+                src: url,
+                type: 'application/x-mpegURL'
+            });
+            player.play();
+        }
+
+        // Muat senarai awal saluran
+        renderChannels(channels);
+        document.getElementById('channelCount').textContent = `${channels.length} Channels`;
+    </script>
+</body>
+</html>
