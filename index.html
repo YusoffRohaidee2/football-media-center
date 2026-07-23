@@ -94,6 +94,33 @@
             color: var(--neon-glow);
         }
 
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--neon-glow);
+            color: var(--neon-glow);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lang-btn:hover {
+            background: var(--neon-glow);
+            color: #020617;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+
         .owner-tag {
             background: linear-gradient(90deg, #1d4ed8, #0284c7);
             color: #ffffff;
@@ -450,7 +477,12 @@
                 <span class="ball-icon">⚽</span>
                 <div class="brand-title">Football <span>Media Center</span></div>
             </a>
-            <div class="owner-tag">By Sports Hub Official</div>
+            <div class="header-actions">
+                <button class="lang-btn" onclick="toggleLanguage()" id="langToggleBtn">
+                    <i class="fa-solid fa-globe"></i> <span id="langBtnText">BM</span>
+                </button>
+                <div class="owner-tag">By Sports Hub Official</div>
+            </div>
         </div>
     </header>
 
@@ -459,19 +491,19 @@
         <!-- TAB NAVIGATION BAR -->
         <div class="nav-tabs">
             <button class="tab-btn active" onclick="switchTab('livestream', event)">
-                <i class="fa-solid fa-play"></i> Live Stream (main)
+                <i class="fa-solid fa-play"></i> <span data-key="tabLive">Live Stream</span>
             </button>
             <button class="tab-btn" onclick="switchTab('schedules', event)">
-                <i class="fa-solid fa-calendar-days"></i> Schedules
+                <i class="fa-solid fa-calendar-days"></i> <span data-key="tabSchedules">Schedules</span>
             </button>
             <button class="tab-btn" onclick="switchTab('results', event)">
-                <i class="fa-solid fa-square-poll-vertical"></i> Results
+                <i class="fa-solid fa-square-poll-vertical"></i> <span data-key="tabResults">Results</span>
             </button>
             <button class="tab-btn" onclick="switchTab('standings', event)">
-                <i class="fa-solid fa-ranking-star"></i> Standings
+                <i class="fa-solid fa-ranking-star"></i> <span data-key="tabStandings">Standings</span>
             </button>
             <button class="tab-btn" onclick="switchTab('broadcasters', event)">
-                <i class="fa-solid fa-tv"></i> Broadcasting Rights / Broadcaster
+                <i class="fa-solid fa-tv"></i> <span data-key="tabBroadcasters">Broadcasters</span>
             </button>
         </div>
 
@@ -482,7 +514,7 @@
                 <!-- LEFT SIDEBAR: SEARCH & CHANNELS -->
                 <div class="sidebar-panel">
                     <div class="sidebar-title">
-                        <span><i class="fa-solid fa-satellite-dish"></i> Search Channels</span>
+                        <span><i class="fa-solid fa-satellite-dish"></i> <span data-key="searchChannels">Search Channels</span></span>
                         <span id="channelCount" style="font-size: 0.72rem; color: var(--text-sub);">17 Channels</span>
                     </div>
                     
@@ -499,7 +531,7 @@
                 <!-- RIGHT PANEL: VIDEO.JS PLAYER -->
                 <div class="player-panel" id="player">
                     <div class="section-header">
-                        <h2 class="section-title"><i class="fa-solid fa-circle-play" style="color: #ef4444;"></i> Stream Player</h2>
+                        <h2 class="section-title"><i class="fa-solid fa-circle-play" style="color: #ef4444;"></i> <span data-key="streamPlayer">Stream Player</span></h2>
                         <span class="badge badge-live"><i class="fa-solid fa-signal"></i> Video.JS Engine</span>
                     </div>
                     
@@ -516,10 +548,10 @@
                     <div class="now-playing-info">
                         <div class="channel-current-title" id="currentChannelTitle">
                             <i class="fa-solid fa-tv" style="color: var(--neon-glow);"></i>
-                            <span>Select a channel from the sidebar to stream</span>
+                            <span data-key="selectChannelPrompt">Select a channel from the sidebar to stream</span>
                         </div>
                         <div class="channel-sports-desc" id="currentSportsInfo">
-                            <strong>Football Coverage:</strong> Select a channel to view broadcast rights.
+                            <strong data-key="coverageLabel">Football Coverage:</strong> <span data-key="selectCoveragePrompt">Select a channel to view broadcast rights.</span>
                         </div>
                     </div>
                 </div>
@@ -531,15 +563,15 @@
         <div id="tab-schedules" class="tab-content">
             <div class="info-card">
                 <div class="section-header">
-                    <h2 class="section-title"><i class="fa-solid fa-calendar-days" style="color: var(--neon-glow);"></i> Upcoming Football Schedules</h2>
+                    <h2 class="section-title"><i class="fa-solid fa-calendar-days" style="color: var(--neon-glow);"></i> <span data-key="schedTitle">Upcoming Football Schedules</span></h2>
                 </div>
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>Time</th>
-                            <th>Match</th>
-                            <th>League / Tournament</th>
-                            <th>Channel</th>
+                            <th data-key="thTime">Time</th>
+                            <th data-key="thMatch">Match</th>
+                            <th data-key="thLeague">League / Tournament</th>
+                            <th data-key="thChannel">Channel</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -570,35 +602,35 @@
         <div id="tab-results" class="tab-content">
             <div class="info-card">
                 <div class="section-header">
-                    <h2 class="section-title"><i class="fa-solid fa-square-poll-vertical" style="color: var(--neon-glow);"></i> Match Results</h2>
+                    <h2 class="section-title"><i class="fa-solid fa-square-poll-vertical" style="color: var(--neon-glow);"></i> <span data-key="resTitle">Match Results</span></h2>
                 </div>
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>Date</th>
-                            <th>Home Team</th>
-                            <th>Score</th>
-                            <th>Away Team</th>
-                            <th>League</th>
+                            <th data-key="thDate">Date</th>
+                            <th data-key="thHome">Home Team</th>
+                            <th data-key="thScore">Score</th>
+                            <th data-key="thAway">Away Team</th>
+                            <th data-key="thLeague">League</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Yesterday</td>
+                            <td data-key="valYesterday">Yesterday</td>
                             <td>Real Madrid</td>
                             <td>3 - 1</td>
                             <td>Barcelona</td>
                             <td>LaLiga</td>
                         </tr>
                         <tr>
-                            <td>Yesterday</td>
+                            <td data-key="valYesterday">Yesterday</td>
                             <td>Galatasaray</td>
                             <td>2 - 0</td>
                             <td>Beşiktaş</td>
                             <td>Süper Lig</td>
                         </tr>
                         <tr>
-                            <td>2 days ago</td>
+                            <td data-key="val2DaysAgo">2 days ago</td>
                             <td>PSG</td>
                             <td>2 - 1</td>
                             <td>Marseille</td>
@@ -613,13 +645,13 @@
         <div id="tab-standings" class="tab-content">
             <div class="info-card">
                 <div class="section-header">
-                    <h2 class="section-title"><i class="fa-solid fa-ranking-star" style="color: var(--neon-glow);"></i> League Standings</h2>
+                    <h2 class="section-title"><i class="fa-solid fa-ranking-star" style="color: var(--neon-glow);"></i> <span data-key="standTitle">League Standings</span></h2>
                 </div>
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>Pos</th>
-                            <th>Team</th>
+                            <th data-key="thPos">Pos</th>
+                            <th data-key="thTeam">Team</th>
                             <th>P</th>
                             <th>W</th>
                             <th>D</th>
@@ -664,28 +696,28 @@
         <div id="tab-broadcasters" class="tab-content">
             <div class="info-card">
                 <div class="section-header">
-                    <h2 class="section-title"><i class="fa-solid fa-satellite-dish" style="color: var(--neon-glow);"></i> Hak Penyiaran Mengikut Saluran Anda</h2>
+                    <h2 class="section-title"><i class="fa-solid fa-satellite-dish" style="color: var(--neon-glow);"></i> <span data-key="bcTitle">Broadcasting Rights by Channel</span></h2>
                 </div>
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>Saluran / Penyiar</th>
-                            <th>Hak Penyiaran & Kejohanan Disiarkan</th>
+                            <th data-key="thChannelBroadcaster">Channel / Broadcaster</th>
+                            <th data-key="thRights">Broadcasting Rights & Tournaments</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
                             <td><strong>Real Madrid TV (ESP / ENG)</strong></td>
-                            <td>
+                            <td data-key="rmtvRights">
                                 • Club Friendly Matches (Real Madrid)<br>
-                                • Stars of the Cup & Program Dokumentari Kelab<br>
-                                • UEFA Youth League (Perlawanan Akademi Real Madrid)
+                                • Stars of the Cup & Club Documentaries<br>
+                                • UEFA Youth League (Real Madrid Academy Matches)
                             </td>
                         </tr>
                         <tr>
                             <td><strong>beIN Sports TR (Haber, TR 2–5)</strong></td>
-                            <td>
-                                • Süper Lig (Liga Utama Turki)<br>
+                            <td data-key="beintrRights">
+                                • Süper Lig (Turkish Top Division)<br>
                                 • Bundesliga & Bundesliga 2<br>
                                 • Club Friendly Matches<br>
                                 • beIN Stories
@@ -693,7 +725,7 @@
                         </tr>
                         <tr>
                             <td><strong>beIN Sports France 1 / XTRA / XTRA en Español</strong></td>
-                            <td>
+                            <td data-key="beinfrRights">
                                 • LaLiga, LaLiga 2 & LaLigaTV<br>
                                 • Bundesliga<br>
                                 • UEFA Champions League, Europa League, Conference League & Super Cup<br>
@@ -706,15 +738,15 @@
                         </tr>
                         <tr>
                             <td><strong>TRT Spor HD / TRT 1 HD</strong></td>
-                            <td>
+                            <td data-key="trtRights">
                                 • UEFA Champions League, Europa League & Conference League<br>
                                 • UEFA Super Cup & UEFA Nations League<br>
-                                • Süper Lig (Sorotan Ringkas & Siaran Percuma Terpilih)
+                                • Süper Lig (Highlights & Selected Free-To-Air Matches)
                             </td>
                         </tr>
                         <tr>
                             <td><strong>IRIB TV 3</strong></td>
-                            <td>
+                            <td data-key="iribRights">
                                 • UEFA Champions League & UEFA Nations League<br>
                                 • LaLiga & Bundesliga<br>
                                 • English Premier League (EPL) & FA Cup
@@ -722,21 +754,21 @@
                         </tr>
                         <tr>
                             <td><strong>Bahrain Sports 1 & 2</strong></td>
-                            <td>
+                            <td data-key="bahrainRights">
                                 • CAF Champions League & CAF Confederation Cup<br>
-                                • Club Friendly Matches & Sukan Domestik / Arab
+                                • Club Friendly Matches & Domestic/Arab Sports
                             </td>
                         </tr>
                     </tbody>
                 </table>
 
                 <div style="margin-top: 20px; padding: 12px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px;">
-                    <h4 style="color: #ef4444; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 6px;">
-                        <i class="fa-solid fa-triangle-exclamation"></i> Kejohanan / Saluran Tidak Disokong (Tiada Hak Penyiaran)
+                    <h4 style="color: #ef4444; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 6px;" data-key="unsupportedTitle">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Unsupported Tournaments / Channels (No Broadcast Rights)
                     </h4>
-                    <p style="font-size: 0.78rem; color: var(--text-sub); line-height: 1.5;">
-                        Kejohanan dan saluran berikut <strong>TIDAK disiarkan</strong> dalam mana-mana saluran TV yang disenaraikan di atas: 
-                        <span style="color: #ffffff;">MUTV, LFCTV, PSG TV, Carabao Cup (EFL Cup),</span> dan <span style="color: #ffffff;">Community Shield</span>.
+                    <p style="font-size: 0.78rem; color: var(--text-sub); line-height: 1.5;" data-key="unsupportedDesc">
+                        The following tournaments and channels are <strong>NOT broadcasted</strong> on any TV channels listed above: 
+                        <span style="color: #ffffff;">MUTV, LFCTV, PSG TV, Carabao Cup (EFL Cup),</span> and <span style="color: #ffffff;">Community Shield</span>.
                     </p>
                 </div>
             </div>
@@ -756,6 +788,114 @@
     <script>
         // TETAPAN CORS PROXY WORKER
         const CORS_PROXY = 'https://bold-sky-a86c.yusoff-rohaidee.workers.dev/';
+
+        let currentLang = 'en';
+
+        // DICTIONARY TRANSLATIONS (EN & BM)
+        const i18n = {
+            en: {
+                tabLive: "Live Stream",
+                tabSchedules: "Schedules",
+                tabResults: "Results",
+                tabStandings: "Standings",
+                tabBroadcasters: "Broadcasters",
+                searchChannels: "Search Channels",
+                searchPlaceholder: "Search League / Channel...",
+                streamPlayer: "Stream Player",
+                selectChannelPrompt: "Select a channel from the sidebar to stream",
+                coverageLabel: "Football Coverage:",
+                selectCoveragePrompt: "Select a channel to view broadcast rights.",
+                nowPlaying: "Now Playing:",
+                watchBtn: "Watch",
+                schedTitle: "Upcoming Football Schedules",
+                thTime: "Time",
+                thMatch: "Match",
+                thLeague: "League / Tournament",
+                thChannel: "Channel",
+                resTitle: "Match Results",
+                thDate: "Date",
+                thHome: "Home Team",
+                thScore: "Score",
+                thAway: "Away Team",
+                valYesterday: "Yesterday",
+                val2DaysAgo: "2 days ago",
+                standTitle: "League Standings",
+                thPos: "Pos",
+                thTeam: "Team",
+                bcTitle: "Broadcasting Rights by Channel",
+                thChannelBroadcaster: "Channel / Broadcaster",
+                thRights: "Broadcasting Rights & Tournaments",
+                unsupportedTitle: "Unsupported Tournaments / Channels (No Broadcast Rights)",
+                unsupportedDesc: "The following tournaments and channels are NOT broadcasted on any TV channels listed above: MUTV, LFCTV, PSG TV, Carabao Cup (EFL Cup), and Community Shield.",
+                rmtvRights: "• Club Friendly Matches (Real Madrid)<br>• Stars of the Cup & Club Documentaries<br>• UEFA Youth League (Real Madrid Academy Matches)",
+                beintrRights: "• Süper Lig (Turkish Top Division)<br>• Bundesliga & Bundesliga 2<br>• Club Friendly Matches<br>• beIN Stories",
+                beinfrRights: "• LaLiga, LaLiga 2 & LaLigaTV<br>• Bundesliga<br>• UEFA Champions League, Europa League, Conference League & Super Cup<br>• UEFA Women's Champions League & Women's Super League<br>• Africa Cup of Nations (AFCON) & AFCON Women<br>• CAF Champions League & CAF Confederation Cup<br>• Copa del Rey, Supercopa de España & German Super Cup<br>• Club Friendly Matches & beIN Stories",
+                trtRights: "• UEFA Champions League, Europa League & Conference League<br>• UEFA Super Cup & UEFA Nations League<br>• Süper Lig (Highlights & Selected Free-To-Air Matches)",
+                iribRights: "• UEFA Champions League & UEFA Nations League<br>• LaLiga & Bundesliga<br>• English Premier League (EPL) & FA Cup",
+                bahrainRights: "• CAF Champions League & CAF Confederation Cup<br>• Club Friendly Matches & Domestic/Arab Sports"
+            },
+            bm: {
+                tabLive: "Siaran Langsung",
+                tabSchedules: "Jadual",
+                tabResults: "Keputusan",
+                tabStandings: "Kedudukan",
+                tabBroadcasters: "Penyiar",
+                searchChannels: "Cari Saluran",
+                searchPlaceholder: "Cari Liga / Saluran...",
+                streamPlayer: "Pemain Stream",
+                selectChannelPrompt: "Pilih saluran dari bar sisi untuk menonton",
+                coverageLabel: "Hak Penyiaran Bola Sepak:",
+                selectCoveragePrompt: "Pilih saluran untuk melihat hak penyiaran.",
+                nowPlaying: "Sedang Dimainkan:",
+                watchBtn: "Tonton",
+                schedTitle: "Jadual Perlawanan Bola Sepak Akan Datang",
+                thTime: "Masa",
+                thMatch: "Perlawanan",
+                thLeague: "Liga / Kejohanan",
+                thChannel: "Saluran",
+                resTitle: "Keputusan Perlawanan",
+                thDate: "Tarikh",
+                thHome: "Pasukan Tuan Rumah",
+                thScore: "Skor",
+                thAway: "Pasukan Pelawat",
+                valYesterday: "Semalam",
+                val2DaysAgo: "2 hari lepas",
+                standTitle: "Kedudukan Liga",
+                thPos: "Ked",
+                thTeam: "Pasukan",
+                bcTitle: "Hak Penyiaran Mengikut Saluran",
+                thChannelBroadcaster: "Saluran / Penyiar",
+                thRights: "Hak Penyiaran & Kejohanan Disiarkan",
+                unsupportedTitle: "Kejohanan / Saluran Tidak Disokong (Tiada Hak Penyiaran)",
+                unsupportedDesc: "Kejohanan dan saluran berikut TIDAK disiarkan dalam mana-mana saluran TV yang disenaraikan di atas: MUTV, LFCTV, PSG TV, Carabao Cup (EFL Cup), dan Community Shield.",
+                rmtvRights: "• Club Friendly Matches (Real Madrid)<br>• Stars of the Cup & Program Dokumentari Kelab<br>• UEFA Youth League (Perlawanan Akademi Real Madrid)",
+                beintrRights: "• Süper Lig (Liga Utama Turki)<br>• Bundesliga & Bundesliga 2<br>• Club Friendly Matches<br>• beIN Stories",
+                beinfrRights: "• LaLiga, LaLiga 2 & LaLigaTV<br>• Bundesliga<br>• UEFA Champions League, Europa League, Conference League & Super Cup<br>• UEFA Women's Champions League & Women's Super League<br>• Africa Cup of Nations (AFCON) & AFCON Women<br>• CAF Champions League & CAF Confederation Cup<br>• Copa del Rey, Supercopa de España & German Super Cup<br>• Club Friendly Matches & beIN Stories",
+                trtRights: "• UEFA Champions League, Europa League & Conference League<br>• UEFA Super Cup & UEFA Nations League<br>• Süper Lig (Sorotan Ringkas & Siaran Percuma Terpilih)",
+                iribRights: "• UEFA Champions League & UEFA Nations League<br>• LaLiga & Bundesliga<br>• English Premier League (EPL) & FA Cup",
+                bahrainRights: "• CAF Champions League & CAF Confederation Cup<br>• Club Friendly Matches & Sukan Domestik / Arab"
+            }
+        };
+
+        // Switch Language Function
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'bm' : 'en';
+            document.getElementById('langBtnText').textContent = currentLang === 'en' ? 'BM' : 'EN';
+            
+            // Update placeholders
+            document.getElementById('searchInput').placeholder = i18n[currentLang].searchPlaceholder;
+
+            // Update DOM text contents using data-key attribute
+            document.querySelectorAll('[data-key]').forEach(element => {
+                const key = element.getAttribute('data-key');
+                if (i18n[currentLang][key]) {
+                    element.innerHTML = i18n[currentLang][key];
+                }
+            });
+
+            // Re-render channels to update button texts
+            renderChannels(channels);
+        }
 
         // Switch Tab Functionality
         function switchTab(tabName, event) {
@@ -849,7 +989,7 @@
                 url: 'https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8',
                 referrer: null,
                 tags: 'laliga laliga 2 bundesliga afcon caf copa del rey espanol spanish',
-                sportsInfo: 'LaLiga, LaLiga 2, Bundesliga, AFCON, CAF Champions League, Copa del Rey (Ulasan Sepanyol)'
+                sportsInfo: 'LaLiga, LaLiga 2, Bundesliga, AFCON, CAF Champions League, Copa del Rey (Spanish Commentary)'
             },
             {
                 id: 'trtspor',
@@ -858,7 +998,7 @@
                 url: 'https://andro.226503.xyz/checklist/androstreamlivetrts.m3u8',
                 referrer: null,
                 tags: 'ucl uel uecl super cup nations league super lig highlights turkey',
-                sportsInfo: 'UEFA Champions League, Europa League, Conference League, UEFA Super Cup, Nations League, Süper Lig (Sorotan Ringkas)'
+                sportsInfo: 'UEFA Champions League, Europa League, Conference League, UEFA Super Cup, Nations League, Süper Lig (Highlights)'
             },
             {
                 id: 'irib3',
@@ -876,7 +1016,7 @@
                 url: 'https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8',
                 referrer: null,
                 tags: 'real madrid friendly matches stars of the cup youth league spanish',
-                sportsInfo: 'Real Madrid Club Friendly Matches, Stars of the Cup, UEFA Youth League (Sepanyol)'
+                sportsInfo: 'Real Madrid Club Friendly Matches, Stars of the Cup, UEFA Youth League (Spanish)'
             },
             {
                 id: 'rmtv_en',
@@ -885,7 +1025,7 @@
                 url: 'https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/bitrate_3.m3u8',
                 referrer: null,
                 tags: 'real madrid friendly matches stars of the cup youth league english',
-                sportsInfo: 'Real Madrid Club Friendly Matches, Stars of the Cup, UEFA Youth League (Inggeris)'
+                sportsInfo: 'Real Madrid Club Friendly Matches, Stars of the Cup, UEFA Youth League (English)'
             },
             {
                 id: 'trt1_1',
@@ -894,7 +1034,7 @@
                 url: 'https://andro.evrenesoglu57.click/checklist/androstreamlivetrt1.m3u8',
                 referrer: null,
                 tags: 'ucl uel uecl super cup nations league super lig highlights',
-                sportsInfo: 'UEFA Champions League, Europa League, Conference League, UEFA Super Cup, Nations League, Süper Lig (Siaran Percuma Terpilih)'
+                sportsInfo: 'UEFA Champions League, Europa League, Conference League, UEFA Super Cup, Nations League, Süper Lig (Selected Free Matches)'
             },
             {
                 id: 'trt1_2',
@@ -903,7 +1043,7 @@
                 url: 'https://andro.226503.xyz/checklist/androstreamlivetrt1.m3u8',
                 referrer: null,
                 tags: 'ucl uel uecl super cup nations league super lig highlights',
-                sportsInfo: 'UEFA Champions League, Europa League, Conference League, UEFA Super Cup, Nations League, Süper Lig (Siaran Percuma Terpilih)'
+                sportsInfo: 'UEFA Champions League, Europa League, Conference League, UEFA Super Cup, Nations League, Süper Lig (Selected Free Matches)'
             },
             {
                 id: 'bahrain1',
@@ -912,7 +1052,7 @@
                 url: 'https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8',
                 referrer: null,
                 tags: 'caf champions league caf confederation cup club friendly arab sports',
-                sportsInfo: 'CAF Champions League, CAF Confederation Cup, Club Friendly Matches & Sukan Arab Domestik'
+                sportsInfo: 'CAF Champions League, CAF Confederation Cup, Club Friendly Matches & Domestic Arab Sports'
             },
             {
                 id: 'bahrain2',
@@ -921,18 +1061,18 @@
                 url: 'https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8',
                 referrer: null,
                 tags: 'caf champions league caf confederation cup club friendly arab sports',
-                sportsInfo: 'CAF Champions League, CAF Confederation Cup, Club Friendly Matches & Sukan Arab Domestik'
+                sportsInfo: 'CAF Champions League, CAF Confederation Cup, Club Friendly Matches & Domestic Arab Sports'
             }
         ];
 
-        // Inisialisasi Player Video.js
+        // Video.js Player Initialization
         const player = videojs('videoJSPlayer');
 
         const channelTitle = document.getElementById('currentChannelTitle');
         const channelSportsInfo = document.getElementById('currentSportsInfo');
         const channelListEl = document.getElementById('channelList');
 
-        // Paparkan senarai saluran
+        // Render Channels List
         function renderChannels(items) {
             channelListEl.innerHTML = '';
             if (items.length === 0) {
@@ -949,13 +1089,13 @@
                         <img src="${ch.logo}" class="mini-ch-logo" alt="${ch.name}">
                         <span class="mini-ch-name">${ch.name}</span>
                     </div>
-                    <button class="btn-glow"><i class="fa-solid fa-play"></i> Watch</button>
+                    <button class="btn-glow"><i class="fa-solid fa-play"></i> ${i18n[currentLang].watchBtn}</button>
                 `;
                 channelListEl.appendChild(div);
             });
         }
 
-        // Tapisan carian
+        // Search Filter
         function filterChannels() {
             const query = document.getElementById('searchInput').value.toLowerCase().trim();
             const filteredCh = channels.filter(c => 
@@ -965,15 +1105,15 @@
             document.getElementById('channelCount').textContent = `${filteredCh.length} Channels`;
         }
 
-        // Mainkan Stream Menggunakan API Video.js melalui Cloudflare Worker CORS Proxy
+        // Play Stream with Video.js via Cloudflare Worker CORS Proxy
         function playStream(originalUrl, name, sportsInfo, referrer, element) {
             document.querySelectorAll('.mini-channel-item').forEach(el => el.classList.remove('active'));
             if(element) element.classList.add('active');
 
-            channelTitle.innerHTML = `<i class="fa-solid fa-tv" style="color:var(--neon-glow);"></i> <span>Now Playing: <strong>${name}</strong></span>`;
-            channelSportsInfo.innerHTML = `<strong>Hak Penyiaran Bola Sepak:</strong> ${sportsInfo}`;
+            channelTitle.innerHTML = `<i class="fa-solid fa-tv" style="color:var(--neon-glow);"></i> <span>${i18n[currentLang].nowPlaying} <strong>${name}</strong></span>`;
+            channelSportsInfo.innerHTML = `<strong>${i18n[currentLang].coverageLabel}</strong> ${sportsInfo}`;
 
-            // Pembinaan Proxy URL
+            // Build Proxied URL
             let proxiedUrl = originalUrl;
             if (referrer) {
                 proxiedUrl = `${CORS_PROXY}?url=${encodeURIComponent(originalUrl)}&referrer=${encodeURIComponent(referrer)}`;
@@ -988,7 +1128,7 @@
             player.play();
         }
 
-        // Muat senarai awal saluran
+        // Load initial channels
         renderChannels(channels);
         document.getElementById('channelCount').textContent = `${channels.length} Channels`;
     </script>
