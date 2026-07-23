@@ -404,7 +404,6 @@
         }
 
         .badge-live { background: rgba(16, 185, 129, 0.2); color: var(--badge-green); border: 1px solid var(--badge-green); }
-        .badge-off { background: rgba(239, 68, 68, 0.2); color: var(--badge-red); border: 1px solid var(--badge-red); }
 
         .data-table {
             width: 100%;
@@ -428,26 +427,6 @@
 
         .data-table tr:hover {
             background: rgba(30, 58, 138, 0.2);
-        }
-
-        .no-channel-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .no-channel-item {
-            background: rgba(239, 68, 68, 0.1);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            border-radius: 8px;
-            padding: 10px;
-            font-weight: 800;
-            font-size: 0.82rem;
-            color: #fca5a5;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
         /* FOOTER */
@@ -504,7 +483,7 @@
                 <div class="sidebar-panel">
                     <div class="sidebar-title">
                         <span><i class="fa-solid fa-satellite-dish"></i> Search Channels</span>
-                        <span id="channelCount" style="font-size: 0.72rem; color: var(--text-sub);">11 Channels</span>
+                        <span id="channelCount" style="font-size: 0.72rem; color: var(--text-sub);">17 Channels</span>
                     </div>
                     
                     <div class="search-box">
@@ -574,7 +553,7 @@
                             <td>22:30 GMT</td>
                             <td>Galatasaray vs Fenerbahçe</td>
                             <td>Süper Lig</td>
-                            <td>beIN Sports France 1 / XTRA</td>
+                            <td>beIN Sports TR 1–5 / beIN Sports France 1</td>
                         </tr>
                         <tr>
                             <td>18:15 GMT</td>
@@ -683,8 +662,6 @@
 
         <!-- 5. BROADCASTING RIGHTS / BROADCASTER TAB -->
         <div id="tab-broadcasters" class="tab-content">
-            
-            <!-- 1. Saluran Penyiar Disediakan -->
             <div class="info-card">
                 <div class="section-header">
                     <h2 class="section-title"><i class="fa-solid fa-satellite-dish" style="color: var(--neon-glow);"></i> Hak Penyiaran Mengikut Saluran Anda</h2>
@@ -692,92 +669,77 @@
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>Sukan / Kejohanan / Show</th>
-                            <th>Saluran Penyiar (Daripada Senarai Anda)</th>
+                            <th>Saluran / Penyiar</th>
+                            <th>Hak Penyiaran & Kejohanan Disiarkan</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>UEFA Champions League</strong></td>
-                            <td>TRT 1 / TRT Spor, beIN Sports France 1, IRIB TV3</td>
+                            <td><strong>Real Madrid TV (ESP / ENG)</strong></td>
+                            <td>
+                                • Club Friendly Matches (Real Madrid)<br>
+                                • Stars of the Cup & Program Dokumentari Kelab<br>
+                                • UEFA Youth League (Perlawanan Akademi Real Madrid)
+                            </td>
                         </tr>
                         <tr>
-                            <td><strong>UEFA Europa League & Conference League</strong></td>
-                            <td>TRT 1 / TRT Spor, beIN Sports France 1</td>
+                            <td><strong>beIN Sports TR (Haber, TR 2–5)</strong></td>
+                            <td>
+                                • Süper Lig (Liga Utama Turki)<br>
+                                • Bundesliga & Bundesliga 2<br>
+                                • Club Friendly Matches<br>
+                                • beIN Stories
+                            </td>
                         </tr>
                         <tr>
-                            <td><strong>LaLiga & LaLiga 2</strong></td>
-                            <td>beIN Sports France 1 / XTRA, IRIB TV3</td>
+                            <td><strong>beIN Sports France 1 / XTRA / XTRA en Español</strong></td>
+                            <td>
+                                • LaLiga, LaLiga 2 & LaLigaTV<br>
+                                • Bundesliga<br>
+                                • UEFA Champions League, Europa League, Conference League & Super Cup<br>
+                                • UEFA Women's Champions League & Women's Super League<br>
+                                • Africa Cup of Nations (AFCON) & AFCON Women<br>
+                                • CAF Champions League & CAF Confederation Cup<br>
+                                • Copa del Rey, Supercopa de España & German Super Cup<br>
+                                • Club Friendly Matches & beIN Stories
+                            </td>
                         </tr>
                         <tr>
-                            <td><strong>Bundesliga & Bundesliga 2</strong></td>
-                            <td>beIN Sports France 1 / XTRA, IRIB TV3</td>
+                            <td><strong>TRT Spor HD / TRT 1 HD</strong></td>
+                            <td>
+                                • UEFA Champions League, Europa League & Conference League<br>
+                                • UEFA Super Cup & UEFA Nations League<br>
+                                • Süper Lig (Sorotan Ringkas & Siaran Percuma Terpilih)
+                            </td>
                         </tr>
                         <tr>
-                            <td><strong>Süper Lig (Liga Turki)</strong></td>
-                            <td>beIN Sports France 1 / XTRA, TRT Spor (Highlight)</td>
+                            <td><strong>IRIB TV 3</strong></td>
+                            <td>
+                                • UEFA Champions League & UEFA Nations League<br>
+                                • LaLiga & Bundesliga<br>
+                                • English Premier League (EPL) & FA Cup
+                            </td>
                         </tr>
                         <tr>
-                            <td><strong>German Super Cup</strong></td>
-                            <td>beIN Sports France 1</td>
-                        </tr>
-                        <tr>
-                            <td><strong>UEFA Super Cup & Youth League</strong></td>
-                            <td>TRT Spor, beIN Sports France 1</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Africa Cup of Nations (AFCON)</strong></td>
-                            <td>beIN Sports France 1 / XTRA</td>
-                        </tr>
-                        <tr>
-                            <td><strong>CAF Champions League & Confederation Cup</strong></td>
-                            <td>beIN Sports France 1 / XTRA</td>
-                        </tr>
-                        <tr>
-                            <td><strong>AFCON Women & Women's UCL</strong></td>
-                            <td>beIN Sports France 1</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Club Friendly Matches</strong></td>
-                            <td>Real Madrid TV (perlawanan Real Madrid), beIN Sports France 1 / XTRA</td>
-                        </tr>
-                        <tr>
-                            <td><strong>MUTV, LFCTV, PSG TV (Show / Block)</strong></td>
-                            <td>beIN Sports France 1 / XTRA (beIN kerap beli blok rancangan khas kelab ini)</td>
-                        </tr>
-                        <tr>
-                            <td><strong>beIN Stories & Stars of the Cup</strong></td>
-                            <td>beIN Sports France 1 / XTRA / XTRA en ESP</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Sukan Domestik / Arab</strong></td>
-                            <td>KSA Riyadia / Bahrain Sports / Oman Sports (Menyiarkan Saudi Pro League, King Cup, dll.)</td>
+                            <td><strong>Bahrain Sports 1 & 2</strong></td>
+                            <td>
+                                • CAF Champions League & CAF Confederation Cup<br>
+                                • Club Friendly Matches & Sukan Domestik / Arab
+                            </td>
                         </tr>
                     </tbody>
                 </table>
-            </div>
 
-            <!-- 2. Kejohanan yang LANGSUNG TIADA CHANNEL -->
-            <div class="info-card">
-                <div class="section-header">
-                    <h2 class="section-title"><i class="fa-solid fa-circle-xmark" style="color: var(--badge-red);"></i> Kejohanan Tanpa Saluran Penyiaran (Tiada Dalam Senarai)</h2>
-                </div>
-                <p style="color: var(--text-sub); margin-bottom: 10px;">
-                    Kejohanan berikut <strong>tiada langsung</strong> dalam hak siaran mana-mana saluran yang anda ada (perlu saluran lain seperti Sky Sports, TNT Sports, SPOTV, atau saluran hak siaran tempatan):
-                </p>
-                
-                <div class="no-channel-list">
-                    <div class="no-channel-item"><i class="fa-solid fa-ban"></i> EPL (English Premier League)</div>
-                    <div class="no-channel-item"><i class="fa-solid fa-ban"></i> FA Cup</div>
-                    <div class="no-channel-item"><i class="fa-solid fa-ban"></i> Carabao Cup</div>
-                    <div class="no-channel-item"><i class="fa-solid fa-ban"></i> Community Shield</div>
-                    <div class="no-channel-item"><i class="fa-solid fa-ban"></i> Copa del Rey</div>
-                    <div class="no-channel-item"><i class="fa-solid fa-ban"></i> Supercopa de España (Super Copa)</div>
-                    <div class="no-channel-item"><i class="fa-solid fa-ban"></i> UEFA Nations League</div>
-                    <div class="no-channel-item"><i class="fa-solid fa-ban"></i> Women's Super League (WSL)</div>
+                <div style="margin-top: 20px; padding: 12px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px;">
+                    <h4 style="color: #ef4444; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 6px;">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Kejohanan / Saluran Tidak Disokong (Tiada Hak Penyiaran)
+                    </h4>
+                    <p style="font-size: 0.78rem; color: var(--text-sub); line-height: 1.5;">
+                        Kejohanan dan saluran berikut <strong>TIDAK disiarkan</strong> dalam mana-mana saluran TV yang disenaraikan di atas: 
+                        <span style="color: #ffffff;">MUTV, LFCTV, PSG TV, Carabao Cup (EFL Cup),</span> dan <span style="color: #ffffff;">Community Shield</span>.
+                    </p>
                 </div>
             </div>
-
         </div>
 
     </div>
@@ -792,6 +754,9 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
+        // TETAPAN CORS PROXY WORKER
+        const CORS_PROXY = 'https://bold-sky-a86c.yusoff-rohaidee.workers.dev/';
+
         // Switch Tab Functionality
         function switchTab(tabName, event) {
             document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
@@ -803,100 +768,166 @@
             }
         }
 
-        // Channel Data Array
+        // Dynamic Channel Data Array
         const channels = [
+            {
+                id: 'beintr_haber',
+                name: 'BeIN Sports TR Haber',
+                logo: 'https://i.imgur.com/QWo0x7S.jpg',
+                url: 'https://dga1op10s1u3leo.52c26716e2e875.click/live/selcukbeinsports1/playlist.m3u8',
+                referrer: 'https://www.sporcafe6.xyz/',
+                tags: 'bein sports tr haber super lig bundesliga bundesliga 2 friendly bein stories turkey',
+                sportsInfo: 'Süper Lig, Bundesliga, Bundesliga 2, Club Friendly Matches, beIN Stories'
+            },
+            {
+                id: 'beintr_2',
+                name: 'BeIN Sports TR 2',
+                logo: 'https://i.imgur.com/vUJZSvs.png',
+                url: 'https://dga1op10s1u3leo.52c26716e2e875.click/live/selcukbeinsports2/playlist.m3u8',
+                referrer: 'https://www.sporcafe6.xyz/',
+                tags: 'bein sports tr 2 super lig bundesliga bundesliga 2 friendly bein stories turkey',
+                sportsInfo: 'Süper Lig, Bundesliga, Bundesliga 2, Club Friendly Matches, beIN Stories'
+            },
+            {
+                id: 'beintr_3',
+                name: 'BeIN Sports TR 3 (Server 2)',
+                logo: 'https://i.imgur.com/UYSMao3.png',
+                url: 'https://andro.226503.xyz/checklist/androstreamlivebs3.m3u8',
+                referrer: 'https://www.sporcafe6.xyz/',
+                tags: 'bein sports tr 3 super lig bundesliga bundesliga 2 friendly bein stories turkey',
+                sportsInfo: 'Süper Lig, Bundesliga, Bundesliga 2, Club Friendly Matches, beIN Stories'
+            },
+            {
+                id: 'beintr_4',
+                name: 'BeIN Sports TR 4',
+                logo: 'https://i.imgur.com/vwAgJNi.png',
+                url: 'https://dga1op10s1u3leo.52c26716e2e875.click/live/selcukbeinsports4/playlist.m3u8',
+                referrer: 'https://www.sporcafe6.xyz/',
+                tags: 'bein sports tr 4 super lig bundesliga bundesliga 2 friendly bein stories turkey',
+                sportsInfo: 'Süper Lig, Bundesliga, Bundesliga 2, Club Friendly Matches, beIN Stories'
+            },
+            {
+                id: 'beintr_5',
+                name: 'BeIN Sports TR 5',
+                logo: 'https://i.imgur.com/2Rha5aY.png',
+                url: 'https://dga1op10s1u3leo.52c26716e2e875.click/live/selcukbeinsports5/playlist.m3u8',
+                referrer: 'https://www.sporcafe6.xyz/',
+                tags: 'bein sports tr 5 super lig bundesliga bundesliga 2 friendly bein stories turkey',
+                sportsInfo: 'Süper Lig, Bundesliga, Bundesliga 2, Club Friendly Matches, beIN Stories'
+            },
+            {
+                id: 'beintr_5_s2',
+                name: 'BeIN Sports TR 5 (Server 2)',
+                logo: 'https://i.imgur.com/2Rha5aY.png',
+                url: 'https://andro.226503.xyz/checklist/androstreamlivebs5.m3u8',
+                referrer: 'https://www.sporcafe6.xyz/',
+                tags: 'bein sports tr 5 super lig bundesliga bundesliga 2 friendly bein stories turkey',
+                sportsInfo: 'Süper Lig, Bundesliga, Bundesliga 2, Club Friendly Matches, beIN Stories'
+            },
             {
                 id: 'bein1',
                 name: 'beIN Sports France 1',
                 logo: 'https://i.imgur.com/tXqMkzA.png',
                 url: 'https://1nyaler.streamhostingcdn.top/stream/23/index.m3u8',
-                tags: 'ucl laliga bundesliga super lig afcon caf mutv lfctv psg tv german super cup',
-                sportsInfo: 'UCL, Europa, LaLiga, Bundesliga, Süper Lig, AFCON, German Super Cup, MUTV/LFCTV/PSG TV Blocks'
+                referrer: null,
+                tags: 'ucl uel uecl super cup laliga laliga 2 bundesliga afcon caf copa del rey supercopa german super cup friendly stories',
+                sportsInfo: 'LaLiga, LaLiga 2, Bundesliga, UCL, UEL, UECL, UEFA Super Cup, Women UWCL/WSL, AFCON, CAF UCL/CC, Copa del Rey, Supercopa, German Super Cup'
             },
             {
                 id: 'beinsportsxtra',
                 name: 'beIN SPORTS XTRA (1080p)',
                 logo: 'https://i.ibb.co/HT49GPmB/XTRA-2.png',
                 url: 'https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8',
-                tags: 'super lig laliga2 bundesliga2 afcon caf club friendly mutv lfctv psg tv bein stories',
-                sportsInfo: 'Süper Lig, LaLiga 2, Bundesliga 2, AFCON, CAF Champions League, Club Friendlies, beIN Stories'
+                referrer: null,
+                tags: 'laliga laliga 2 bundesliga ucl afcon caf copa del rey supercopa friendly stories',
+                sportsInfo: 'LaLiga, LaLiga 2, Bundesliga, UEFA Club Competitions, AFCON, CAF Champions League, Friendly Matches, beIN Stories'
             },
             {
                 id: 'beinsportsxtraes',
                 name: 'beIN Sports XTRA en Español (1080p)',
                 logo: 'https://i.imgur.com/V562tpO.png',
                 url: 'https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8',
-                tags: 'laliga super lig afcon stars of the cup espanol',
-                sportsInfo: 'LaLiga, Süper Lig, AFCON, Stars of the Cup (Ulasan Sepanyol)'
+                referrer: null,
+                tags: 'laliga laliga 2 bundesliga afcon caf copa del rey espanol spanish',
+                sportsInfo: 'LaLiga, LaLiga 2, Bundesliga, AFCON, CAF Champions League, Copa del Rey (Ulasan Sepanyol)'
             },
             {
                 id: 'trtspor',
                 name: 'TRT Spor HD',
                 logo: 'https://i.imgur.com/6tv0zxh.png',
                 url: 'https://andro.226503.xyz/checklist/androstreamlivetrts.m3u8',
-                tags: 'ucl europa conference uefa super cup youth league super lig highlights',
-                sportsInfo: 'UEFA Super Cup, UEFA Youth League, Highlights Süper Lig, UCL/UEL Coverage'
+                referrer: null,
+                tags: 'ucl uel uecl super cup nations league super lig highlights turkey',
+                sportsInfo: 'UEFA Champions League, Europa League, Conference League, UEFA Super Cup, Nations League, Süper Lig (Sorotan Ringkas)'
             },
             {
                 id: 'irib3',
                 name: 'IRIB TV 3',
                 logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/IRIB_TV3_LOGO.svg/960px-IRIB_TV3_LOGO.svg.png',
                 url: 'https://edge22.776740.ir.cdn.ir/hls2/tv3.m3u8',
-                tags: 'ucl champions league laliga bundesliga',
-                sportsInfo: 'UEFA Champions League, LaLiga, Bundesliga'
+                referrer: null,
+                tags: 'ucl nations league laliga bundesliga epl premier league fa cup iran',
+                sportsInfo: 'UEFA Champions League, UEFA Nations League, LaLiga, Bundesliga, Premier League (EPL), FA Cup'
             },
             {
                 id: 'rmtv_es',
                 name: 'Real Madrid TV (ESP)',
                 logo: 'https://i.imgur.com/5pMo7dL.png',
                 url: 'https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8',
-                tags: 'real madrid club friendly matches academy matches youth league',
-                sportsInfo: 'Perlawanan Persahabatan Real Madrid, UEFA Youth League, Real Madrid Special Content'
+                referrer: null,
+                tags: 'real madrid friendly matches stars of the cup youth league spanish',
+                sportsInfo: 'Real Madrid Club Friendly Matches, Stars of the Cup, UEFA Youth League (Sepanyol)'
             },
             {
                 id: 'rmtv_en',
                 name: 'Real Madrid TV (ENG)',
                 logo: 'https://i.imgur.com/5pMo7dL.png',
                 url: 'https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/bitrate_3.m3u8',
-                tags: 'real madrid club friendly matches academy matches youth league',
-                sportsInfo: 'Real Madrid Friendlies, UEFA Youth League, Club Content (Ulasan Inggeris)'
+                referrer: null,
+                tags: 'real madrid friendly matches stars of the cup youth league english',
+                sportsInfo: 'Real Madrid Club Friendly Matches, Stars of the Cup, UEFA Youth League (Inggeris)'
             },
             {
                 id: 'trt1_1',
                 name: 'TRT 1 HD (Server 1)',
                 logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png',
                 url: 'https://andro.evrenesoglu57.click/checklist/androstreamlivetrt1.m3u8',
-                tags: 'ucl champions league europa league conference league',
-                sportsInfo: 'UEFA Champions League, UEFA Europa League, UEFA Conference League'
+                referrer: null,
+                tags: 'ucl uel uecl super cup nations league super lig highlights',
+                sportsInfo: 'UEFA Champions League, Europa League, Conference League, UEFA Super Cup, Nations League, Süper Lig (Siaran Percuma Terpilih)'
             },
             {
                 id: 'trt1_2',
                 name: 'TRT 1 HD (Server 2)',
                 logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png',
                 url: 'https://andro.226503.xyz/checklist/androstreamlivetrt1.m3u8',
-                tags: 'ucl champions league europa league conference league',
-                sportsInfo: 'UEFA Champions League, UEFA Europa League, UEFA Conference League'
+                referrer: null,
+                tags: 'ucl uel uecl super cup nations league super lig highlights',
+                sportsInfo: 'UEFA Champions League, Europa League, Conference League, UEFA Super Cup, Nations League, Süper Lig (Siaran Percuma Terpilih)'
             },
             {
                 id: 'bahrain1',
                 name: 'Bahrain Sports 1',
                 logo: 'https://i.imgur.com/fBpLsbC.png',
                 url: 'https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8',
-                tags: 'saudi pro league king cup arab sports',
-                sportsInfo: 'Saudi Pro League, King Cup & Sukan Domestik / Arab'
+                referrer: null,
+                tags: 'caf champions league caf confederation cup club friendly arab sports',
+                sportsInfo: 'CAF Champions League, CAF Confederation Cup, Club Friendly Matches & Sukan Arab Domestik'
             },
             {
                 id: 'bahrain2',
                 name: 'Bahrain Sports 2',
                 logo: 'https://i.imgur.com/ZkuZmIo.png',
                 url: 'https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8',
-                tags: 'saudi pro league king cup arab sports',
-                sportsInfo: 'Saudi Pro League, King Cup & Sukan Domestik / Arab'
+                referrer: null,
+                tags: 'caf champions league caf confederation cup club friendly arab sports',
+                sportsInfo: 'CAF Champions League, CAF Confederation Cup, Club Friendly Matches & Sukan Arab Domestik'
             }
         ];
 
         // Inisialisasi Player Video.js
         const player = videojs('videoJSPlayer');
+
         const channelTitle = document.getElementById('currentChannelTitle');
         const channelSportsInfo = document.getElementById('currentSportsInfo');
         const channelListEl = document.getElementById('channelList');
@@ -912,7 +943,7 @@
             items.forEach(ch => {
                 const div = document.createElement('div');
                 div.className = 'mini-channel-item';
-                div.onclick = () => playStream(ch.url, ch.name, ch.sportsInfo, div);
+                div.onclick = () => playStream(ch.url, ch.name, ch.sportsInfo, ch.referrer, div);
                 div.innerHTML = `
                     <div class="mini-ch-info">
                         <img src="${ch.logo}" class="mini-ch-logo" alt="${ch.name}">
@@ -934,16 +965,24 @@
             document.getElementById('channelCount').textContent = `${filteredCh.length} Channels`;
         }
 
-        // Mainkan Stream Menggunakan API Video.js
-        function playStream(url, name, sportsInfo, element) {
+        // Mainkan Stream Menggunakan API Video.js melalui Cloudflare Worker CORS Proxy
+        function playStream(originalUrl, name, sportsInfo, referrer, element) {
             document.querySelectorAll('.mini-channel-item').forEach(el => el.classList.remove('active'));
             if(element) element.classList.add('active');
 
             channelTitle.innerHTML = `<i class="fa-solid fa-tv" style="color:var(--neon-glow);"></i> <span>Now Playing: <strong>${name}</strong></span>`;
             channelSportsInfo.innerHTML = `<strong>Hak Penyiaran Bola Sepak:</strong> ${sportsInfo}`;
 
+            // Pembinaan Proxy URL
+            let proxiedUrl = originalUrl;
+            if (referrer) {
+                proxiedUrl = `${CORS_PROXY}?url=${encodeURIComponent(originalUrl)}&referrer=${encodeURIComponent(referrer)}`;
+            } else {
+                proxiedUrl = `${CORS_PROXY}?url=${encodeURIComponent(originalUrl)}`;
+            }
+
             player.src({
-                src: url,
+                src: proxiedUrl,
                 type: 'application/x-mpegURL'
             });
             player.play();
