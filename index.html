@@ -456,6 +456,12 @@
             background: rgba(30, 58, 138, 0.2);
         }
 
+        .details-cell {
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            line-height: 1.4;
+        }
+
         /* FOOTER */
         footer {
             text-align: center;
@@ -568,29 +574,113 @@
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th data-key="thTime">Time</th>
-                            <th data-key="thMatch">Match</th>
+                            <th data-key="thDate">Date</th>
+                            <th data-key="thMatch">Match / Event</th>
                             <th data-key="thLeague">League / Tournament</th>
-                            <th data-key="thChannel">Channel</th>
+                            <th data-key="thChannel">Available Channel</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td>20:00 GMT</td>
-                            <td>Real Madrid vs Barcelona</td>
-                            <td>LaLiga</td>
-                            <td>beIN Sports France 1 / IRIB TV3</td>
+                            <td>July 28, 2026</td>
+                            <td>UCL Second Qualifying Round (2nd Legs)</td>
+                            <td>UEFA Champions League</td>
+                            <td>beIN Sports France 1 / TRT Spor / IRIB TV 3</td>
                         </tr>
                         <tr>
-                            <td>22:30 GMT</td>
-                            <td>Galatasaray vs Fenerbahçe</td>
-                            <td>Süper Lig</td>
-                            <td>beIN Sports TR 1–5 / beIN Sports France 1</td>
+                            <td>July 30, 2026</td>
+                            <td>UEL & UECL Second Qualifying Round (1st Legs)</td>
+                            <td>UEFA Europa / Conference League</td>
+                            <td>beIN Sports France 1 / TRT Spor</td>
                         </tr>
                         <tr>
-                            <td>18:15 GMT</td>
-                            <td>Bayern Munich vs Dortmund</td>
+                            <td>August 1, 2026</td>
+                            <td>Bundesliga Matchday 1 & LaLiga 2 Matchday 1</td>
+                            <td>Bundesliga / LaLiga 2</td>
+                            <td>beIN Sports TR / beIN Sports France 1 / IRIB TV 3</td>
+                        </tr>
+                        <tr>
+                            <td>August 7–9, 2026</td>
+                            <td>Süper Lig Matchday 1</td>
+                            <td>Süper Lig (Turkey)</td>
+                            <td>beIN Sports TR (Haber, TR 2-5) / TRT Spor</td>
+                        </tr>
+                        <tr>
+                            <td>August 8, 2026</td>
+                            <td>FA Cup Extra Preliminary Round</td>
+                            <td>FA Cup</td>
+                            <td>IRIB TV 3</td>
+                        </tr>
+                        <tr>
+                            <td>August 12, 2026</td>
+                            <td>UEFA Super Cup – Final</td>
+                            <td>UEFA Super Cup</td>
+                            <td>beIN Sports France 1 / TRT 1 HD</td>
+                        </tr>
+                        <tr>
+                            <td>August 15, 2026</td>
+                            <td>La Liga Matchday 1</td>
+                            <td>La Liga</td>
+                            <td>beIN Sports France 1 / IRIB TV 3</td>
+                        </tr>
+                        <tr>
+                            <td>August 15, 2026</td>
+                            <td>German Super Cup (DFL-Supercup)</td>
                             <td>German Super Cup</td>
+                            <td>beIN Sports France 1 / IRIB TV 3</td>
+                        </tr>
+                        <tr>
+                            <td>August 21–23, 2026</td>
+                            <td>English Premier League Matchday 1</td>
+                            <td>Premier League (EPL)</td>
+                            <td>IRIB TV 3</td>
+                        </tr>
+                        <tr>
+                            <td>August 21–23, 2026</td>
+                            <td>CAF Champions League & Confederation Cup (1st Legs)</td>
+                            <td>CAF Competitions</td>
+                            <td>beIN Sports France 1 / Bahrain Sports 1 & 2</td>
+                        </tr>
+                        <tr>
+                            <td>August 28, 2026</td>
+                            <td>Copa del Rey Preliminary Round</td>
+                            <td>Copa del Rey</td>
+                            <td>beIN Sports France 1 / XTRA en Español</td>
+                        </tr>
+                        <tr>
+                            <td>September 3–8, 2026</td>
+                            <td>UEFA Nations League Matchday 1 & 2</td>
+                            <td>UEFA Nations League</td>
+                            <td>TRT 1 HD / IRIB TV 3</td>
+                        </tr>
+                        <tr>
+                            <td>September 8–10, 2026</td>
+                            <td>UCL League Phase (Matchday 1)</td>
+                            <td>UEFA Champions League</td>
+                            <td>beIN Sports France 1 / TRT 1 HD / IRIB TV 3</td>
+                        </tr>
+                        <tr>
+                            <td>September 15–16, 2026</td>
+                            <td>UEFA Youth League Matchday 1</td>
+                            <td>UEFA Youth League</td>
+                            <td>Real Madrid TV (ESP / ENG)</td>
+                        </tr>
+                        <tr>
+                            <td>September 24–25, 2026</td>
+                            <td>UEL League Phase (Matchday 1)</td>
+                            <td>UEFA Europa League</td>
+                            <td>beIN Sports France 1 / TRT Spor</td>
+                        </tr>
+                        <tr>
+                            <td>October 1–2, 2026</td>
+                            <td>UECL League Phase (Matchday 1)</td>
+                            <td>UEFA Conference League</td>
+                            <td>beIN Sports France 1 / TRT Spor</td>
+                        </tr>
+                        <tr>
+                            <td>January 13–17, 2027</td>
+                            <td>Supercopa de España (Semi-Finals & Final)</td>
+                            <td>Supercopa de España</td>
                             <td>beIN Sports France 1</td>
                         </tr>
                     </tbody>
@@ -598,7 +688,7 @@
             </div>
         </div>
 
-        <!-- 3. RESULTS TAB -->
+        <!-- 3. RESULTS TAB (ADDED NEW RESULTS DATA) -->
         <div id="tab-results" class="tab-content">
             <div class="info-card">
                 <div class="section-header">
@@ -611,30 +701,351 @@
                             <th data-key="thHome">Home Team</th>
                             <th data-key="thScore">Score</th>
                             <th data-key="thAway">Away Team</th>
-                            <th data-key="thLeague">League</th>
+                            <th data-key="thLeague">Round / Tournament</th>
+                            <th>Details (Goals / Cards / Venue)</th>
                         </tr>
                     </thead>
                     <tbody>
+                        <!-- SECOND QUALIFYING ROUND - 1st Legs -->
                         <tr>
-                            <td data-key="valYesterday">Yesterday</td>
-                            <td>Real Madrid</td>
-                            <td>3 - 1</td>
-                            <td>Barcelona</td>
-                            <td>LaLiga</td>
+                            <td>July 22, 2026</td>
+                            <td>KF Egnatia</td>
+                            <td>3 – 3</td>
+                            <td>NK Celje</td>
+                            <td>2nd Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Papa Daniel '7 (OG), Medeiros '58, Diabate '78 — Kvesić '45, '66, Kučys '54<br><em>Arena Egnatia</em></td>
                         </tr>
                         <tr>
-                            <td data-key="valYesterday">Yesterday</td>
-                            <td>Galatasaray</td>
-                            <td>2 - 0</td>
-                            <td>Beşiktaş</td>
-                            <td>Süper Lig</td>
+                            <td>July 22, 2026</td>
+                            <td>PFC Levski Sofia</td>
+                            <td>1 – 0</td>
+                            <td>CS Universitatea Craiova</td>
+                            <td>2nd Qual. Round (1st Leg)</td>
+                            <td class="details-cell">El Jami '61<br><em>Georgi Asparuhov Stadium</em></td>
                         </tr>
                         <tr>
-                            <td data-key="val2DaysAgo">2 days ago</td>
-                            <td>PSG</td>
-                            <td>2 - 1</td>
-                            <td>Marseille</td>
-                            <td>Ligue 1</td>
+                            <td>July 22, 2026</td>
+                            <td>Omonoia FC</td>
+                            <td>1 – 0</td>
+                            <td>FC Kairat</td>
+                            <td>2nd Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Stepinski '22 | 🔴 Panagiotou '34<br><em>GSP Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 21, 2026</td>
+                            <td>Víkingur Reykjavík</td>
+                            <td>2 – 1</td>
+                            <td>Hapoel Be'er Sheva</td>
+                            <td>2nd Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Hansen '48, '86 — Kangwa '51<br><em>Víkingsvöllur</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 21, 2026</td>
+                            <td>Larne FC</td>
+                            <td>0 – 4</td>
+                            <td>Crvena zvezda</td>
+                            <td>2nd Qual. Round (1st Leg)</td>
+                            <td class="details-cell">B. Duarte '26 (P), '67, V. Kostov '55, Saračević '85<br><em>Inver Park</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 21, 2026</td>
+                            <td>KÍ Klaksvík</td>
+                            <td>0 – 0</td>
+                            <td>FK Kauno Žalgiris</td>
+                            <td>2nd Qual. Round (1st Leg)</td>
+                            <td class="details-cell"><em>Djúpumýra Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 21, 2026</td>
+                            <td>SK Sturm Graz</td>
+                            <td>4 – 0</td>
+                            <td>Heart of Midlothian</td>
+                            <td>2nd Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Gorenc-Stanković '4, Mitchell '50, Weinhandl '53, Heil '59<br><em>Merkur Arena</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 21, 2026</td>
+                            <td>Fenerbahçe SK</td>
+                            <td>1 – 0</td>
+                            <td>Górnik Zabrze</td>
+                            <td>2nd Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Talisca '37<br><em>Şükrü Saracoğlu Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 21, 2026</td>
+                            <td>FC Thun</td>
+                            <td>1 – 1</td>
+                            <td>GNK Dinamo Zagreb</td>
+                            <td>2nd Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Labeau '20 — Zajc '86<br><em>Stockhorn Arena</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 21, 2026</td>
+                            <td>Aarhus AGF</td>
+                            <td>1 – 4</td>
+                            <td>Lech Poznań</td>
+                            <td>2nd Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Ishak '29, Wålemark '42, '65, Arnstad '55, Yegbe '61 | 🔴 J. Hansen '37<br><em>Randers Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 21, 2026</td>
+                            <td>FC Ararat-Armenia</td>
+                            <td>2 – 0</td>
+                            <td>Shamrock Rovers</td>
+                            <td>2nd Qual. Round (1st Leg)</td>
+                            <td class="details-cell">S. Lima '51, Banjaqui '80<br><em>Vazgen Sargsyan Republican Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 21, 2026</td>
+                            <td>Sabah FK</td>
+                            <td>1 – 0</td>
+                            <td>KuPS Kuopio</td>
+                            <td>2nd Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Simić '45<br><em>Bank Respublika Arena</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 21, 2026</td>
+                            <td>FC Iberia 1999</td>
+                            <td>0 – 2</td>
+                            <td>ŠK Slovan Bratislava</td>
+                            <td>2nd Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Šporar '25, Yirajang '31<br><em>Mikheil Meskhi Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 21, 2026</td>
+                            <td>Mjällby AIF</td>
+                            <td>3 – 0</td>
+                            <td>Lincoln Red Imps</td>
+                            <td>2nd Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Samuelsen '18, '24, Bergström '31<br><em>Strandvallen</em></td>
+                        </tr>
+
+                        <!-- FIRST QUALIFYING ROUND - 2nd Legs -->
+                        <tr>
+                            <td>July 15, 2026</td>
+                            <td>KuPS Kuopio</td>
+                            <td>2 – 3 (AET)<br><small>(Agg: 4–3)</small></td>
+                            <td>FC Vardar</td>
+                            <td>1st Qual. Round (2nd Leg)</td>
+                            <td class="details-cell">Luyeye-Lutumba '94, Savolainen '108 — Nikolovski '15, Bosančić '52, Omeragić '83<br><em>Väre Areena</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 15, 2026</td>
+                            <td>FC Iberia 1999</td>
+                            <td>2 – 2<br><small>(Agg: 5–4)</small></td>
+                            <td>FC Flora Tallinn</td>
+                            <td>1st Qual. Round (2nd Leg)</td>
+                            <td class="details-cell">Kokhreidze '19, Tabatadze '53 — Soomets '41, Kuraksin '78<br><em>Mikheil Meskhi Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 15, 2026</td>
+                            <td>FK Sutjeska Nikšić</td>
+                            <td>0 – 2<br><small>(Agg: 1–4)</small></td>
+                            <td>FC Kairat</td>
+                            <td>1st Qual. Round (2nd Leg)</td>
+                            <td class="details-cell">João Paulo '32, Zaria '64 | 🔴 Đurković '80<br><em>City Stadium Nikšić</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 15, 2026</td>
+                            <td>KF Egnatia</td>
+                            <td>6 – 1<br><small>(Agg: 7–2)</small></td>
+                            <td>FC Petrocub Hîncești</td>
+                            <td>1st Qual. Round (2nd Leg)</td>
+                            <td class="details-cell">Lushkja '11, '43, Medeiros '28, Diabate '51, Paulauskas '69, '82 — Demian '37<br><em>Arena Egnatia</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 15, 2026</td>
+                            <td>FC Atert Bissen</td>
+                            <td>1 – 2<br><small>(Agg: 2–4)</small></td>
+                            <td>KÍ Klaksvík</td>
+                            <td>1st Qual. Round (2nd Leg)</td>
+                            <td class="details-cell">Muscat '88 — Klettskarð '24, Joensen '71<br><em>Luxembourg Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 15, 2026</td>
+                            <td>CS Universitatea Craiova</td>
+                            <td>1 – 0<br><small>(Agg: 5–1)</small></td>
+                            <td>FC ML Vitebsk</td>
+                            <td>1st Qual. Round (2nd Leg)</td>
+                            <td class="details-cell">Koljić '57<br><em>Ion Oblemenco Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 14, 2026</td>
+                            <td>Larne FC</td>
+                            <td>2 – 1<br><small>(Agg: 3–1)</small></td>
+                            <td>SS Tre Fiori</td>
+                            <td>1st Qual. Round (2nd Leg)</td>
+                            <td class="details-cell">Ryan '38, Lusty '71 — Bernardi '54 | 🔴 De Lucia '63, Censoni '90<br><em>Windsor Park</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 14, 2026</td>
+                            <td>Shamrock Rovers</td>
+                            <td>5 – 1<br><small>(Agg: 5–3)</small></td>
+                            <td>Floriana FC</td>
+                            <td>1st Qual. Round (2nd Leg)</td>
+                            <td class="details-cell">Grace '7, McGovern '29, '48, Burke '61, Byrne '74 — Rutjens '45+2 (OG)<br><em>Tallaght Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 14, 2026</td>
+                            <td>FC Drita</td>
+                            <td>2 – 3<br><small>(Agg: 3–4)</small></td>
+                            <td>FK Kauno Žalgiris</td>
+                            <td>1st Qual. Round (2nd Leg)</td>
+                            <td class="details-cell">Selmani '20, Krasniqi '68 — Sirgėdas '41, Naah '58, Paulauskas '83<br><em>Fadil Vokrri Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 14, 2026</td>
+                            <td>PFC Levski Sofia</td>
+                            <td>4 – 0<br><small>(Agg: 5–1)</small></td>
+                            <td>FK Borac Banja Luka</td>
+                            <td>1st Qual. Round (2nd Leg)</td>
+                            <td class="details-cell">Petkov '14, Marine '38, El Jami '61, Sangaré '84<br><em>Georgi Asparuhov Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 14, 2026</td>
+                            <td>The New Saints</td>
+                            <td>1 – 2<br><small>(Agg: 1–4)</small></td>
+                            <td>Sabah FK</td>
+                            <td>1st Qual. Round (2nd Leg)</td>
+                            <td class="details-cell">Brobbel '49 — Sekidika '18, Aliyev '88<br><em>Park Hall</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 14, 2026</td>
+                            <td>ETO FC Győr</td>
+                            <td>2 – 2<br><small>(Agg: 2–3)</small></td>
+                            <td>Víkingur Reykjavík</td>
+                            <td>1st Qual. Round (2nd Leg)</td>
+                            <td class="details-cell">Skvarka '12, Gavrić '80 — Hansen '27, Djuric '55<br><em>Stadion ETO</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 14, 2026</td>
+                            <td>Riga FC</td>
+                            <td>3 – 2<br><small>(Agg: 3–4)</small></td>
+                            <td>FC Ararat-Armenia</td>
+                            <td>1st Qual. Round (2nd Leg)</td>
+                            <td class="details-cell">Regža '18, Mankenda '45+2, Niang '77 — Serobyan '34, Yenne '69<br><em>Skonto Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 14, 2026</td>
+                            <td>Inter Club d'Escaldes</td>
+                            <td>1 – 1<br><small>(Agg: 2–4)</small></td>
+                            <td>Lincoln Red Imps</td>
+                            <td>1st Qual. Round (2nd Leg)</td>
+                            <td class="details-cell">Feher '59 — De Barr '21<br><em>Andorra la Vella Municipal Stadium</em></td>
+                        </tr>
+
+                        <!-- FIRST QUALIFYING ROUND - 1st Legs -->
+                        <tr>
+                            <td>July 8, 2026</td>
+                            <td>FC Petrocub Hîncești</td>
+                            <td>1 – 1</td>
+                            <td>KF Egnatia</td>
+                            <td>1st Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Ambros '50 — Paulauskas '76<br><em>Zimbru Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 8, 2026</td>
+                            <td>FC ML Vitebsk</td>
+                            <td>1 – 4</td>
+                            <td>CS Universitatea Craiova</td>
+                            <td>1st Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Krasnov '82 — Mitriță '12, '45, Ivan '34, Baiaram '67<br><em>Central Stadium Vitebsk</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 8, 2026</td>
+                            <td>FC Flora Tallinn</td>
+                            <td>2 – 3</td>
+                            <td>FC Iberia 1999</td>
+                            <td>1st Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Sappinen '22, Alliku '89 — Kokhreidze '31, '64, Tabatadze '48<br><em>A. Le Coq Arena</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 8, 2026</td>
+                            <td>FC Kairat</td>
+                            <td>2 – 1</td>
+                            <td>FK Sutjeska Nikšić</td>
+                            <td>1st Qual. Round (1st Leg)</td>
+                            <td class="details-cell">João Paulo '15, Santana '71 — Striković '55<br><em>Central Stadium Almaty</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 7, 2026</td>
+                            <td>Víkingur Reykjavík</td>
+                            <td>1 – 0</td>
+                            <td>ETO FC Győr</td>
+                            <td>1st Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Agnarsson '40<br><em>Víkingsvöllur</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 7, 2026</td>
+                            <td>KÍ Klaksvík</td>
+                            <td>2 – 1</td>
+                            <td>FC Atert Bissen</td>
+                            <td>1st Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Klettskarð '11, Frederiksberg '65 — Da Silva '81<br><em>Djúpumýra Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 7, 2026</td>
+                            <td>FK Borac Banja Luka</td>
+                            <td>1 – 1</td>
+                            <td>PFC Levski Sofia</td>
+                            <td>1st Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Lukić '52 — Bala '23<br><em>Banja Luka City Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 7, 2026</td>
+                            <td>SS Tre Fiori</td>
+                            <td>0 – 1</td>
+                            <td>Larne FC</td>
+                            <td>1st Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Bonis '44<br><em>San Marino Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 7, 2026</td>
+                            <td>Floriana FC</td>
+                            <td>2 – 0</td>
+                            <td>Shamrock Rovers</td>
+                            <td>1st Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Vella '35, Nwoko '79<br><em>Tony Bezzina Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 7, 2026</td>
+                            <td>FC Vardar</td>
+                            <td>0 – 2</td>
+                            <td>KuPS Kuopio</td>
+                            <td>1st Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Pennanen '19, Savolainen '61<br><em>Toše Proeski Arena</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 7, 2026</td>
+                            <td>FK Kauno Žalgiris</td>
+                            <td>1 – 1</td>
+                            <td>FC Drita</td>
+                            <td>1st Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Paulauskas '32 — Dabiqaj '54<br><em>Dariaus ir Girėno Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 7, 2026</td>
+                            <td>FC Ararat-Armenia</td>
+                            <td>2 – 0</td>
+                            <td>Riga FC</td>
+                            <td>1st Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Oliveira '63, França '86<br><em>Vazgen Sargsyan Republican Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 7, 2026</td>
+                            <td>Lincoln Red Imps</td>
+                            <td>3 – 1</td>
+                            <td>Inter Club d'Escaldes</td>
+                            <td>1st Qual. Round (1st Leg)</td>
+                            <td class="details-cell">De Barr '14, K. Gomez '42, Britto '73 — Berlanga '88<br><em>Europa Sports Stadium</em></td>
+                        </tr>
+                        <tr>
+                            <td>July 7, 2026</td>
+                            <td>Sabah FK</td>
+                            <td>2 – 0</td>
+                            <td>The New Saints</td>
+                            <td>1st Qual. Round (1st Leg)</td>
+                            <td class="details-cell">Mickels '28, Sekidika '84<br><em>Bank Respublika Arena</em></td>
                         </tr>
                     </tbody>
                 </table>
@@ -808,17 +1219,14 @@
                 nowPlaying: "Now Playing:",
                 watchBtn: "Watch",
                 schedTitle: "Upcoming Football Schedules",
-                thTime: "Time",
-                thMatch: "Match",
-                thLeague: "League / Tournament",
-                thChannel: "Channel",
-                resTitle: "Match Results",
                 thDate: "Date",
+                thMatch: "Match / Event",
+                thLeague: "League / Tournament",
+                thChannel: "Available Channel",
+                resTitle: "Match Results",
                 thHome: "Home Team",
                 thScore: "Score",
                 thAway: "Away Team",
-                valYesterday: "Yesterday",
-                val2DaysAgo: "2 days ago",
                 standTitle: "League Standings",
                 thPos: "Pos",
                 thTeam: "Team",
@@ -849,17 +1257,14 @@
                 nowPlaying: "Sedang Dimainkan:",
                 watchBtn: "Tonton",
                 schedTitle: "Jadual Perlawanan Bola Sepak Akan Datang",
-                thTime: "Masa",
-                thMatch: "Perlawanan",
-                thLeague: "Liga / Kejohanan",
-                thChannel: "Saluran",
-                resTitle: "Keputusan Perlawanan",
                 thDate: "Tarikh",
+                thMatch: "Perlawanan / Acara",
+                thLeague: "Liga / Kejohanan",
+                thChannel: "Saluran Tersedia",
+                resTitle: "Keputusan Perlawanan",
                 thHome: "Pasukan Tuan Rumah",
                 thScore: "Skor",
                 thAway: "Pasukan Pelawat",
-                valYesterday: "Semalam",
-                val2DaysAgo: "2 hari lepas",
                 standTitle: "Kedudukan Liga",
                 thPos: "Ked",
                 thTeam: "Pasukan",
@@ -1105,7 +1510,7 @@
             document.getElementById('channelCount').textContent = `${filteredCh.length} Channels`;
         }
 
-        // Play Stream with Video.js via Cloudflare Worker CORS Proxy
+        // Play Stream - GUNAKAN PROXY UNTUK SELCUK SPORTS DAN BEIN SPORTS FRANCE 1
         function playStream(originalUrl, name, sportsInfo, referrer, element) {
             document.querySelectorAll('.mini-channel-item').forEach(el => el.classList.remove('active'));
             if(element) element.classList.add('active');
@@ -1113,16 +1518,19 @@
             channelTitle.innerHTML = `<i class="fa-solid fa-tv" style="color:var(--neon-glow);"></i> <span>${i18n[currentLang].nowPlaying} <strong>${name}</strong></span>`;
             channelSportsInfo.innerHTML = `<strong>${i18n[currentLang].coverageLabel}</strong> ${sportsInfo}`;
 
-            // Build Proxied URL
-            let proxiedUrl = originalUrl;
-            if (referrer) {
-                proxiedUrl = `${CORS_PROXY}?url=${encodeURIComponent(originalUrl)}&referrer=${encodeURIComponent(referrer)}`;
-            } else {
-                proxiedUrl = `${CORS_PROXY}?url=${encodeURIComponent(originalUrl)}`;
+            let finalUrl = originalUrl;
+
+            // Semak sama ada URL mengandungi kata kunci 'selcuk' ATAU '1nyaler' (beIN Sports France 1)
+            if (originalUrl.includes('selcuk') || originalUrl.includes('1nyaler')) {
+                if (referrer) {
+                    finalUrl = `${CORS_PROXY}?url=${encodeURIComponent(originalUrl)}&referrer=${encodeURIComponent(referrer)}`;
+                } else {
+                    finalUrl = `${CORS_PROXY}?url=${encodeURIComponent(originalUrl)}`;
+                }
             }
 
             player.src({
-                src: proxiedUrl,
+                src: finalUrl,
                 type: 'application/x-mpegURL'
             });
             player.play();
