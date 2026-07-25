@@ -1521,8 +1521,8 @@
             let finalUrl = originalUrl;
 
             // Semak sama ada URL mengandungi kata kunci 'selcuk' ATAU '1nyaler' (beIN Sports France 1)
-            if (originalUrl.includes('selcuk') || originalUrl.includes('1nyaler')) {
-                if (referrer) {
+                if (originalUrl.includes('selcuk')) {
+                    if (referrer) {
                     finalUrl = `${CORS_PROXY}?url=${encodeURIComponent(originalUrl)}&referrer=${encodeURIComponent(referrer)}`;
                 } else {
                     finalUrl = `${CORS_PROXY}?url=${encodeURIComponent(originalUrl)}`;
